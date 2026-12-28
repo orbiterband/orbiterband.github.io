@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<!--
+  ORBITER – Thunder Horns release page
+  Files in the repo root: index.html  bg.mp4  poster.jpg  cover.jpg  logo.png  erben_gothic.ttf
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbiter – Thunder Horns</title>
+<meta name="description" content="Orbiter – new single Thunder Horns. Out now. Listen on your service of choice.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://orbiterband.github.io/">
+<meta property="og:type" content="music.song">
+<meta property="og:title" content="Orbiter – Thunder Horns">
+<meta property="og:description" content="New single. Out now.">
+<meta property="og:url" content="https://orbiterband.github.io/">
+<meta property="og:image" content="https://orbiterband.github.io/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="cover.jpg">
+<link rel="preload" as="font" type="font/ttf" href="erben_gothic.ttf" crossorigin>
+<link rel="preload" as="image" href="cover.jpg">
+
+<style>
+  @font-face {
+    font-family: "Erben Gothic";
+    src: url(erben_gothic.ttf) format("truetype");
+    font-display: swap;
+  }
+  :root { --bg: #000; --ink: #e4e4e2; --dim: #9a9a9e; --line: #3a3a3a; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Erben Gothic", "Palatino Linotype", Palatino, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.4;
+  }
+  /* Looping background video; fades from/to black are baked into the file */
+  #bgvid {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    background: #000 url(poster.jpg) center / cover no-repeat;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: -1;
+  }
+  main { width: min(100% - 2rem, 26rem); margin: 0 auto; padding: 2.5rem 0 3rem; }
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #1a1a1a;
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+  header { text-align: center; margin: 1.75rem 0 2rem; }
+  .logo { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto; filter: drop-shadow(0 0 0.6rem rgba(255,255,255,0.25)); }
+  .release { margin-top: 1.6rem; text-align: center; text-transform: uppercase; }
+  .release p { margin: 0; }
+  .meta { color: var(--dim); font-size: 0.8rem; letter-spacing: 0.22em; margin-right: -0.22em !important; }
+  .title {
+    margin: 0.5rem 0 !important;
+    font-size: clamp(1.4rem, 7.5vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    margin-right: -0.16em !important;
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  h2 {
+    margin: 2.5rem 0 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li + li { margin-top: 0.6rem; }
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3.5rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--line);
+    background: rgba(10, 10, 10, 0.6);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ico { margin-left: auto; width: 1.25rem; height: 1.25rem; color: var(--dim); flex: none; transition: color 0.15s; }
+  .btn:hover .ico, .btn:focus-visible .ico { color: var(--ink); }
+  .btn:hover, .btn:focus-visible { border-color: var(--ink); background: rgba(228, 228, 226, 0.07); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .btn.soon { cursor: default; }
+
+  .video {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: #000 center / cover no-repeat;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video .play {
+    position: absolute; inset: 0; margin: auto;
+    width: 4.25rem; height: 4.25rem; border-radius: 50%;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid var(--ink);
+    display: grid; place-items: center;
+  }
+  .video .play::after {
+    content: "";
+    border-left: 1.1rem solid var(--ink);
+    border-top: 0.7rem solid transparent;
+    border-bottom: 0.7rem solid transparent;
+    margin-left: 0.3rem;
+  }
+  .caption { margin: 0.7rem 0 0; text-align: center; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; }
+  .caption a { color: var(--dim); text-decoration: none; }
+  .caption a:hover { color: var(--ink); }
+  footer { margin-top: 3rem; text-align: center; color: var(--dim); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  footer a { color: inherit; text-decoration: none; margin: 0 0.6rem; }
+  footer a:hover { color: var(--ink); }
+
+  /* Breathing glow */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes halo {
+      from { opacity: 0.88; text-shadow: 0 0 0.18em rgba(228,228,226,0.15), 0 0 0.7em rgba(255,216,196,0.08); }
+      to { opacity: 1; text-shadow: 0 0 0.22em rgba(240,238,232,0.8), 0 0 0.7em rgba(255,220,200,0.6), 0 0 1.8em rgba(255,196,168,0.45); }
+    }
+    .glow { animation: halo 6.5s ease-in-out infinite alternate; }
+    .glow.d1 { animation-duration: 7.5s; animation-delay: -2s; }
+    .glow.d2 { animation-duration: 8s; animation-delay: -5s; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } #bgvid { display: none; } body { background: #000 url(poster.jpg) center / cover fixed; } }
+</style>
+</head>
+
+<body>
+<video id="bgvid" autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true">
+  <source src="bg.mp4" type="video/mp4">
+</video>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+</svg>
+<main>
+  <img class="cover" src="cover.jpg" alt="Orbiter – Thunder Horns single cover" width="1200" height="1200">
+
+  <header>
+    <img class="logo" src="logo.png" alt="Orbiter" width="1200" height="280">
+    <div class="release">
+      <p class="meta glow d1">New single</p>
+      <p class="title glow">Thunder Horns</p>
+      <p class="meta glow d2">Out now</p>
+    </div>
+  </header>
+
+  <ul>
+    <li><a class="btn" data-service="bandcamp" href="https://orbiterconnection.bandcamp.com/track/thunder-horns">Bandcamp <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <li><a class="btn" data-service="spotify" href="https://open.spotify.com/artist/2DdjfdA7GhXhZWN9Ow5v6s?si=YDmRcjF0SO-SvXK3kZm_Vw&amp;utm_source=copy-link&amp;sci=spotify%3Acard-config%3A0PbAvQPIGwF3jVb0Huur5g">Spotify <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <!-- Apple Music: add the href when the link is available -->
+    <li><a class="btn soon" data-service="apple-music" role="link" aria-disabled="true">Apple Music <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <li><a class="btn" data-service="tidal" href="https://tidal.com/artist/86777965">Tidal <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+  </ul>
+
+  <h2 class="glow d2">Thunder Horns music video</h2>
+  <a class="video" data-video="CitZ266-t2Q"
+     href="https://www.youtube.com/watch?v=CitZ266-t2Q"
+     style="background-image:url(https://i.ytimg.com/vi/CitZ266-t2Q/hqdefault.jpg)"
+     aria-label="Play the Thunder Horns music video">
+    <span class="play"></span>
+  </a>
+  <p class="caption glow d1"><a href="https://www.youtube.com/watch?v=CitZ266-t2Q">Watch on YouTube</a></p>
+
+  <footer class="glow d2">
+    <a href="https://www.instagram.com/orbiterband">Instagram</a>
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('.video').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(el.dataset.video) +
+        '?autoplay=1&rel=0" title="Orbiter – Thunder Horns music video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    }, { once: true });
+  });
+  document.querySelector('.soon').addEventListener('click', function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>
